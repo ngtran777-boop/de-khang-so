@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đề kháng số</title>
-<meta name="claude:search" content="Ứng dụng học tập trên điện thoại giúp học sinh rèn kỹ năng nhận diện tin giả, lừa đảo trực tuyến và an toàn mạng. Gồm trò chơi Thật hay giả, mô phỏng tin nhắn lừa đảo, thư viện kiến thức, bản tin cảnh báo và bài kiểm tra. Giao diện thẻ, thanh điều hướng dưới, màu trắng với điểm nhấn xanh aqua.">
+<meta name="claude:search" content="Ứng dụng học tập trên điện thoại giúp học sinh rèn kỹ năng nhận diện tin giả, lừa đảo trực tuyến và an toàn mạng. Gồm 4 trò chơi (Thật hay giả, Soi đường link, Săn dấu hiệu, Đúng hay sai), 10 mô phỏng tin nhắn lừa đảo, thư viện kiến thức, bản tin cảnh báo và bài kiểm tra. Giao diện thẻ, thanh điều hướng dưới, màu trắng với điểm nhấn xanh aqua.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
@@ -60,7 +60,7 @@ p{margin:.3em 0 .8em}
     <div class="stats" aria-live="polite">
       <div class="stat"><b id="sPts">0</b><span>điểm</span></div>
       <div class="stat"><b id="sBest">0</b><span>chuỗi đúng dài nhất</span></div>
-      <div class="stat"><b id="sBadge">0/6</b><span>huy hiệu</span></div>
+      <div class="stat"><b id="sBadge">0/12</b><span>huy hiệu</span></div>
     </div>
   </div>
 </header>
@@ -84,9 +84,10 @@ p{margin:.3em 0 .8em}
     <b>Quy tắc vàng: Chậm lại 30 giây</b>
     <p style="margin:.3em 0 0">Gặp tin gây sốc, gây giận dữ hay "chia sẻ gấp trước khi bị xóa"? Đừng bấm thích, bình luận hay chia sẻ ngay. Dừng lại, rồi kiểm chứng.</p>
   </div>
+  <div class="card tip"><i>💡</i><div><b>Mẹo hôm nay</b><p style="margin:.2em 0 0" id="tipToday"></p></div></div>
   <div class="grid2">
-    <button class="tile" data-go="game"><i style="background:var(--deep)">?</i><b>Thật hay giả?</b><span>Soi từng bài đăng, ghi điểm, nhận huy hiệu</span></button>
-    <button class="tile" data-go="sim"><i style="background:var(--blue)">✉</i><b>Mô phỏng lừa đảo</b><span>Trò chuyện với "kẻ lừa đảo" và chọn cách xử lý</span></button>
+    <button class="tile" data-go="game"><i style="background:var(--deep)">?</i><b>Trò chơi</b><span>4 trò: Thật hay giả, Soi link, Săn dấu hiệu, Đúng hay sai</span></button>
+    <button class="tile" data-go="sim"><i style="background:var(--blue)">✉</i><b>Mô phỏng lừa đảo</b><span>10 tình huống: chọn cách xử lý khi "kẻ lừa đảo" nhắn tin</span></button>
     <button class="tile" data-go="learn"><i style="background:var(--ink)">i</i><b>Kiến thức</b><span>Quy trình kiểm chứng, chiêu lừa, pháp luật</span></button>
     <button class="tile" data-go="news"><i style="background:var(--warn)">!</i><b>Bản tin cảnh báo</b><span>Vụ việc thật, hậu quả thật, nguồn chính thống</span></button>
   </div>
@@ -96,7 +97,7 @@ p{margin:.3em 0 .8em}
     <p class="small" style="margin-top:10px">Điểm và huy hiệu chỉ lưu trên điện thoại của em.</p>
   </div>
   <button class="btn" data-go="test">Làm bài kiểm tra 10 câu</button>
-  <p class="small" style="margin-top:14px">Ứng dụng hỗ trợ học tập, được xây dựng với sự hỗ trợ của công cụ trí tuệ nhân tạo. Các tình huống trong trò chơi là mô phỏng, không phải bài đăng có thật.</p>
+  <p class="small" style="margin-top:14px">Ứng dụng hỗ trợ học tập, được xây dựng với sự hỗ trợ của công cụ trí tuệ nhân tạo. Các tình huống trong trò chơi là mô phỏng dựa trên thủ đoạn đã được cơ quan chức năng cảnh báo, không phải bài đăng có thật. Phiên bản 2.0 (12/2026): bổ sung tình huống và trò chơi theo góp ý của học sinh.</p>
 </section>
 
 <style>
@@ -115,14 +116,41 @@ p{margin:.3em 0 .8em}
 .fb ul{margin:.4em 0 0;padding-left:20px}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}
 .bar>i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.back{appearance:none;border:0;background:none;color:var(--acc);font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:0;cursor:pointer}
+.url{font:600 17px/1.45 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.hm{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;line-height:2.1;font-size:16px}
+.hm [data-k]{padding:3px 1px;border-radius:6px;cursor:pointer;border-bottom:2px dotted var(--mute);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hm [data-k]:focus-visible{outline:3px solid var(--blue)}
+.hm [data-k].sel{background:var(--warn2);border-bottom:2px solid var(--warn)}
+.hm [data-k].hit{background:var(--ok2);border-bottom:2px solid var(--ok)}
+.hm [data-k].lost{outline:2px dashed var(--hot);outline-offset:1px}
+.hm [data-k].miss{background:var(--hot2);text-decoration:line-through}
+.hm.done [data-k]{cursor:default}
+.tbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 6px}
+.tbar>i{display:block;height:100%;width:100%;background:var(--warn)}
+.tip{display:flex;gap:12px;align-items:flex-start}
+.tip i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--aqua);color:#08383b;display:grid;place-items:center;font-style:normal;font-weight:800}
 .stamp{display:inline-block;border:3px solid currentColor;border-radius:8px;padding:2px 10px;font-weight:800;transform:rotate(-4deg);letter-spacing:.02em}
 </style>
 <section class="view" id="v-game">
-  <h2>Thật hay giả?</h2>
-  <p class="mute">Đọc bài đăng như khi em lướt mạng. Chọn cách em sẽ xử lý.</p>
-  <div id="gHead" class="small"></div>
-  <div class="bar"><i id="gBar"></i></div>
-  <div id="gBox"></div>
+  <div id="gMenu">
+    <h2>Trò chơi</h2>
+    <p class="mute">Chọn một trò chơi. Câu đúng được cộng điểm, chuỗi đúng liên tiếp giúp mở huy hiệu.</p>
+    <div class="grid2">
+      <button class="tile" data-game="post"><i style="background:var(--deep)">?</i><b>Thật hay giả?</b><span>45 bài đăng mô phỏng tình huống thật</span></button>
+      <button class="tile" data-game="link"><i style="background:var(--blue)">/</i><b>Soi đường link</b><span>Trang thật hay trang giả mạo?</span></button>
+      <button class="tile" data-game="hunt"><i style="background:var(--hot)">!</i><b>Săn dấu hiệu</b><span>Chạm vào chi tiết đáng ngờ trong tin nhắn</span></button>
+      <button class="tile" data-game="quick"><i style="background:var(--warn)">12</i><b>Đúng hay sai?</b><span>30 câu hỏi nhanh, mỗi câu 12 giây</span></button>
+    </div>
+  </div>
+  <div id="gPlay" hidden>
+    <button class="back" id="gBack">← Trò chơi khác</button>
+    <h2 id="gTitle">Thật hay giả?</h2>
+    <p class="mute" id="gSub"></p>
+    <div id="gHead" class="small"></div>
+    <div class="bar"><i id="gBar"></i></div>
+    <div id="gBox"></div>
+  </div>
 </section>
 
 <style>
@@ -230,7 +258,13 @@ const BADGES = [
   {id:"b3", name:"Thợ săn tin giả (100 điểm)", ok:s=>s.pts>=100},
   {id:"b4", name:"Không mắc bẫy (3 mô phỏng)", ok:s=>(s.sims||[]).length>=3},
   {id:"b5", name:"Ham học (đọc 5 mục)", ok:s=>s.learned>=5},
-  {id:"b6", name:"Hoàn thành bài kiểm tra", ok:s=>s.tests>=1}
+  {id:"b6", name:"Hoàn thành bài kiểm tra", ok:s=>s.tests>=1},
+  {id:"b7", name:"Thám tử đường link (soi 10 link)", ok:s=>(s.links||0)>=10},
+  {id:"b8", name:"Mắt đại bàng (săn trọn 5 tin)", ok:s=>(s.hunts||0)>=5},
+  {id:"b9", name:"Phản xạ nhanh (Đúng hay sai 9/10)", ok:s=>(s.quickBest||0)>=9},
+  {id:"b10", name:"Vượt qua cả 10 mô phỏng", ok:s=>(s.sims||[]).length>=10},
+  {id:"b11", name:"Chuỗi 15 câu đúng", ok:s=>s.best>=15},
+  {id:"b12", name:"Bậc thầy đề kháng (500 điểm)", ok:s=>s.pts>=500}
 ];
 function save(){ store.set("st", st); paint(); }
 function paint(){
@@ -248,12 +282,17 @@ function go(v){
   VIEWS.forEach(x => $("#v-" + x).classList.toggle("on", x === v));
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v));
   $("#top").style.display = v === "home" ? "" : "none";
-  if(v === "game" && !G.cur) nextQ();
+  stopTimer();
+  if(v === "game") showMenu();
   if(v === "test") renderTestStart();
   window.scrollTo(0,0);
   if(location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if(b) go(b.dataset.go); });
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-game]"); if(g){ go("game"); startGame(g.dataset.game); return; }
+  if(e.target.closest("#gBack")){ showMenu(); return; }
+  const b = e.target.closest("[data-go]"); if(b) go(b.dataset.go);
+});
 
 /* ====== NGÂN HÀNG TÌNH HUỐNG TRÒ CHƠI ======
    a: 0 = Có thể tin được, 1 = Tin giả / lừa đảo, 2 = Cần kiểm chứng thêm */
@@ -280,46 +319,291 @@ const POSTS = [
  {n:"Lớp phó học tập", t:"Nhóm lớp", c:"#00796b", x:"Cô chủ nhiệm nhắn: thứ Hai nộp bài thu hoạch trải nghiệm. Ảnh chụp tin nhắn của cô mình gửi bên dưới.", a:2, why:["Có vẻ đáng tin, nhưng ảnh chụp tin nhắn có thể bị cắt ghép","Nếu thấy lạ, hỏi lại cô chủ nhiệm","Đây là tình huống bình thường, không nguy hiểm, chỉ cần xác nhận lại"]}
 ];
 const CH = ["Có thể tin được","Tin giả / lừa đảo","Cần kiểm chứng thêm"];
-const G = {order:[], i:0, cur:null, round:0, right:0};
+/* ====== BỔ SUNG TÌNH HUỐNG (phiên bản 2.0, theo góp ý của học sinh) ====== */
+POSTS.push(
+ {n:"Số lạ +84 9xx", t:"Tin nhắn SMS", c:"#546e7a", x:"[Thông báo nhà trường] Kính gửi phụ huynh: Sổ liên lạc điện tử đã nâng cấp. Vui lòng tải bản mới tại link sll-hocsinh.apk để xem điểm học kỳ I của con.", a:1, why:["Nhà trường không gửi file cài đặt .apk qua tin nhắn","Ứng dụng giả thường xin quyền điều khiển điện thoại rồi lấy cắp tiền trong tài khoản ngân hàng","Thủ đoạn này từng được Công an tỉnh An Giang cảnh báo","Cách đúng: hỏi giáo viên chủ nhiệm, chỉ tải ứng dụng từ CH Play hoặc App Store"]},
+ {n:"Điện lực CSKH", t:"Tin nhắn Zalo · tài khoản cá nhân", c:"#f9a825", x:"Nhà quý khách còn nợ tiền điện tháng này, sẽ bị cắt điện sau 2 giờ. Vui lòng kết bạn Zalo với nhân viên để được hướng dẫn thanh toán.", a:1, why:["Công ty điện lực không nhắn tin qua Zalo cá nhân để đòi tiền","Đe dọa cắt điện trong thời gian ngắn để gây hoảng","Cách đúng: gọi tổng đài chăm sóc khách hàng của điện lực ghi trên hóa đơn"]},
+ {n:"Kiếm Tiền Online HSSV", t:"Nhóm kín · 8.000 thành viên", c:"#6d4c41", x:"Cần thuê tài khoản ngân hàng chính chủ, 500.000đ/tháng. Chỉ cần gửi ảnh căn cước 2 mặt và cho bên mình đăng nhập app. Học sinh, sinh viên đều được.", a:1, why:["Tài khoản thuê được dùng để nhận tiền lừa đảo, rửa tiền","Mua bán, cho thuê tài khoản ngân hàng là vi phạm pháp luật, có thể bị truy cứu trách nhiệm hình sự (Điều 291 Bộ luật Hình sự)","Người cho thuê có thể bị liên đới khi công an điều tra"]},
+ {n:"Thử Thách Triệu View", t:"Video ngắn · đang thịnh hành", c:"#e53935", x:"#ThửThách: Ai nín thở được lâu nhất thì quay lại rồi tag 3 người bạn! Không dám làm là nhát!", a:1, why:["Thử thách nguy hiểm có thể gây ngất, chấn thương, thậm chí tử vong","Câu khích \"không dám là nhát\" để ép người xem làm theo","Cách xử lý: không làm theo, không chia sẻ, bấm Báo cáo nội dung nguy hiểm"]},
+ {n:"Tám Chuyện Trường Mình", t:"Trang ẩn danh · 2 giờ trước", c:"#8e24aa", x:"[CLIP] Hai bạn lớp 10 đánh nhau sau giờ học. Chia sẻ cho mạnh để cả trường biết mặt!", a:1, why:["Lan truyền clip bạo lực làm tổn thương người trong clip và kích động bạo lực","Kêu gọi \"cho cả trường biết mặt\" là bêu xấu, xâm phạm quyền riêng tư","Cách đúng: không chia sẻ, báo ngay cho thầy cô"]},
+ {n:"Nhóm chat lớp (tài khoản ẩn danh)", t:"Nhóm lớp", c:"#3949ab", x:"(Gửi một ảnh dùng AI ghép mặt một bạn trong lớp vào ảnh chế xấu xí) \"Nhìn giống thật không tụi bây? Haha\"", a:1, why:["Dùng AI ghép mặt người khác để chế giễu là bắt nạt trên mạng","Có thể bị xử lý vì xúc phạm danh dự, nhân phẩm người khác","Cách đúng: không thả biểu tượng cười, không chuyển tiếp; nhắn riêng cho thầy cô và người bị ghép mặt"]},
+ {n:"Đề Thi Chuẩn 100%", t:"Trang lạ · quảng cáo", c:"#00838f", x:"Có đề thi CHÍNH THỨC học kỳ I tất cả các môn! Chỉ 99.000đ, chuyển khoản là nhận file ngay. Số lượng có hạn!", a:1, why:["Đề thi được bảo mật, không ai bán công khai trên mạng","Chuyển tiền xong thường bị chặn hoặc nhận file vô dụng","Mua bán đề thi (nếu là thật) cũng là vi phạm quy chế thi"]},
+ {n:"Shipper Giao Hàng", t:"Cuộc gọi · số lạ", c:"#ff7043", x:"\"Em ơi, em có đơn hàng 380.000đ, anh đang trước cổng. Em chuyển khoản trước giúp anh, anh không mang tiền thối.\" (Em không đặt món hàng nào.)", a:1, why:["Thủ đoạn \"đơn hàng ảo\": kẻ gian biết tên, địa chỉ rồi giả làm người giao hàng","Không chuyển khoản trước cho đơn hàng mình không đặt","Hỏi người nhà có đặt hàng không, kiểm tra trên ứng dụng mua sắm"]},
+ {n:"Pass Vé Concert", t:"Bài đăng trong nhóm fan", c:"#d81b60", x:"Pass gấp 2 vé concert giá gốc vì bận việc, ai lấy chuyển cọc trước 50% nha, nhiều người hỏi lắm!", a:1, why:["Lừa bán vé rất phổ biến trước các sự kiện lớn","Yêu cầu chuyển cọc trước, tạo áp lực \"nhiều người hỏi\"","Chỉ mua vé qua kênh bán vé chính thức của ban tổ chức"]},
+ {n:"Shop Nạp Game Giá Rẻ", t:"Quảng cáo · được tài trợ", c:"#43a047", x:"Nạp kim cương giảm 50%! Chỉ cần gửi tên đăng nhập và mật khẩu tài khoản game, shop nạp hộ trong 5 phút.", a:1, why:["Giá rẻ bất thường để dụ chuyển tiền","Đưa mật khẩu là mất tài khoản","Chỉ nạp trong game hoặc trang chính thức của nhà phát hành"]},
+ {n:"Nhà mạng Viễn thông", t:"Tin nhắn SMS · số lạ", c:"#1e88e5", x:"SIM của quý khách sẽ bị khóa 2 chiều trong 24 giờ do chưa chuẩn hóa thông tin. Cập nhật căn cước ngay tại: capnhat-sim24h.com", a:1, why:["Nhà mạng không yêu cầu cập nhật thông tin qua đường link lạ","Tên miền không phải của nhà mạng","Cách đúng: ra cửa hàng của nhà mạng hoặc dùng ứng dụng chính thức"]},
+ {n:"\"Cán bộ công an phường\"", t:"Cuộc gọi · số lạ", c:"#2e7d32", x:"\"Tôi hỗ trợ cháu kích hoạt định danh điện tử mức 2. Cháu bấm vào link tôi gửi để cài ứng dụng VNeID bản mới nhé.\"", a:1, why:["VNeID thật chỉ tải từ CH Play hoặc App Store","Công an không gọi điện bắt cài ứng dụng qua đường link","Ứng dụng giả có thể chiếm quyền điều khiển điện thoại"]},
+ {n:"Bộ Giáo dục và Đào tạo ✔", t:"Trang chính thức có dấu xác minh", c:"#1565c0", x:"Công bố lịch thi tốt nghiệp THPT năm 2027. Xem toàn văn hướng dẫn tại đường dẫn tới văn bản trên cổng thông tin của Bộ.", a:0, why:["Trang chính thức của Bộ, có dấu xác minh","Có dẫn tới văn bản gốc để đối chiếu","Giọng văn khách quan"]},
+ {n:"Trung tâm Dự báo khí tượng thủy văn ✔", t:"Trang chính thức", c:"#0277bd", x:"Tin áp thấp nhiệt đới: vị trí, cường độ, hướng di chuyển và khu vực chịu ảnh hưởng trong 24 giờ tới.", a:0, why:["Cơ quan chuyên môn chính thức về dự báo thời tiết","Thông tin cụ thể, có số liệu"]},
+ {n:"Trang chính thức của trường ✔", t:"Trang của nhà trường", c:"#00695c", x:"Thông báo lịch họp phụ huynh học kỳ I. Phụ huynh xem thời gian, phòng họp của từng lớp trong bài.", a:0, why:["Trang chính thức của trường","Có thể hỏi lại giáo viên chủ nhiệm nếu cần"]},
+ {n:"Hội Phụ Huynh Online", t:"Nhóm Facebook · 30 phút trước", c:"#795548", x:"(Ảnh chụp màn hình một \"bài báo\") \"Từ tháng sau học phí tăng gấp đôi!\" Không có đường link tới bài báo.", a:2, why:["Ảnh chụp màn hình rất dễ bị cắt ghép, sửa chữ","Cách đúng: tìm tiêu đề đó trên trang báo, xem có bài thật không","Xem thông báo chính thức của Sở GD&ĐT, nhà trường"]},
+ {n:"Tin Nóng Miền Tây", t:"Video ngắn · trang lạ", c:"#558b2f", x:"[VIDEO] Cá sấu khổng lồ xuất hiện ở con kênh gần trường học, người dân hoảng loạn!", a:2, why:["Cần kiểm chứng: video không ghi địa điểm cụ thể, đăng từ trang lạ","Ở An Giang từng có người dùng AI tạo video cá sấu giả và bị xử phạt hành chính","Đối chiếu với chính quyền địa phương, Báo An Giang trước khi tin"]},
+ {n:"Mẹ Bỉm Thông Thái", t:"Bài chia sẻ · 5.000 lượt", c:"#c2185b", x:"Tiêm vắc xin cho trẻ gây vô sinh sau này, bác sĩ không bao giờ nói! Các mẹ chia sẻ gấp!", a:1, why:["Thông tin y tế sai, không có căn cứ khoa học","\"Bác sĩ không bao giờ nói\" là kiểu câu gây hoài nghi","Thông tin sức khỏe phải đối chiếu với Bộ Y tế, cơ sở y tế"]},
+ {n:"Hội Anh Em Bốc Đầu", t:"Nhóm kín", c:"#212121", x:"Tối nay 23h tụ tập ở đầu cầu chạy một vòng, ai không đi là hèn! Rủ thêm bạn đi cho đông.", a:1, why:["Rủ rê tụ tập đua xe trái phép: nguy hiểm tính mạng, vi phạm pháp luật","Câu khích \"không đi là hèn\" để ép tham gia","Cách đúng: không tham gia, báo cho người lớn"]},
+ {n:"Chung Tay Vì Bé", t:"Trang mới lập · 1 ngày", c:"#ef5350", x:"Bé gái bị bệnh hiểm nghèo cần 200 triệu phẫu thuật. Mọi người chuyển khoản giúp vào tài khoản cá nhân dưới đây. (Kèm ảnh một em bé trong bệnh viện)", a:2, why:["Nhiều trang từ thiện giả lấy ảnh bệnh nhân trên mạng để xin tiền","Cần kiểm chứng: hỏi chính quyền địa phương, bệnh viện, hoặc ủng hộ qua tổ chức uy tín","Tìm kiếm ảnh ngược để xem ảnh có bị lấy từ nơi khác không"]},
+ {n:"Vay Nhanh 5 Phút", t:"Quảng cáo", c:"#fb8c00", x:"Vay 5 triệu không thế chấp, chỉ cần ảnh căn cước, giải ngân 5 phút. Học sinh, sinh viên cũng vay được!", a:1, why:["Ứng dụng cho vay \"đen\" thu phí, lãi rất cao và đòi nợ bằng cách bêu xấu","Có thể lấy cắp danh bạ, ảnh trong điện thoại","Học sinh chưa đủ tuổi, không nên vay tiền qua mạng"]},
+ {n:"Người lạ trong game", t:"Tin nhắn riêng", c:"#7b1fa2", x:"Làm quen được một tuần, người này khen em liên tục, tặng quà trong game rồi xin ảnh riêng tư của em và dặn \"đừng kể với ai nhé\".", a:1, why:["Xin ảnh riêng tư và dặn giữ bí mật là dấu hiệu rất nguy hiểm","Kẻ xấu có thể dùng ảnh để đe dọa, tống tiền","Cách đúng: không gửi, chặn tài khoản, kể ngay với cha mẹ, thầy cô; có thể gọi 111"]},
+ {n:"Clip Nóng Chính Trường", t:"Video 8 giây · 50.000 lượt xem", c:"#4e342e", x:"Clip cắt ngắn lời phát biểu của một lãnh đạo, tiêu đề: \"Cuối cùng cũng thừa nhận sai lầm!\"", a:1, why:["Cắt một đoạn ngắn khỏi ngữ cảnh làm sai lệch hoàn toàn ý nghĩa","Tiêu đề kích động, gây hiểu lầm","Cách đúng: tìm toàn bộ bài phát biểu trên báo chí chính thống"]},
+ {n:"Bạn cùng lớp (Thu Hà)", t:"Chia sẻ lại bài của Công an tỉnh ✔", c:"#00897b", x:"Mọi người cẩn thận nha! Chia sẻ lại cảnh báo thủ đoạn lừa đảo mới của Công an tỉnh, có đường link tới trang chính thức.", a:0, why:["Nội dung gốc từ trang chính thức của cơ quan công an","Có đường link để kiểm tra lại","Chia sẻ cảnh báo đúng là việc nên làm"]},
+ {n:"AnimeMe AI", t:"Ứng dụng đang hot", c:"#5e35b1", x:"Biến ảnh chân dung thành nhân vật hoạt hình chỉ 1 chạm! (Ứng dụng xin quyền truy cập toàn bộ ảnh, danh bạ và vị trí.)", a:2, why:["Cần cân nhắc: ứng dụng chỉnh ảnh không cần danh bạ và vị trí","Ảnh khuôn mặt có thể bị thu thập, dùng vào việc khác","Đọc kỹ quyền ứng dụng xin, chỉ cấp quyền thật sự cần thiết"]}
+);
+
+/* ====== TRÒ CHƠI: SOI ĐƯỜNG LINK ======
+   a: 0 = trang thật, 1 = trang giả mạo, 2 = chưa chắc, cần kiểm tra */
+const LINKS = [
+ ["https://chinhphu.vn/",0,"Cổng Thông tin điện tử Chính phủ, tên miền chính thức."],
+ ["https://chinhphu-vn.top/thong-bao",1,"Tên miền thật là chinhphu-vn.top: đuôi .top và dấu gạch nối để giả tên. Trang chính thức là chinhphu.vn."],
+ ["https://moet.gov.vn/",0,"Trang của Bộ Giáo dục và Đào tạo. Đuôi .gov.vn chỉ cấp cho cơ quan nhà nước."],
+ ["https://moet.gov.vn.hocbong-2027.xyz/dang-ky",1,"Đọc từ phải sang trái, trước dấu \"/\" đầu tiên: tên miền thật là hocbong-2027.xyz. Phần \"moet.gov.vn\" ở đầu chỉ để đánh lừa."],
+ ["https://dichvucong.gov.vn/",0,"Cổng Dịch vụ công quốc gia, đuôi .gov.vn."],
+ ["https://dichvucong-gov.vn.app/",1,"Tên miền thật kết thúc bằng .app, có dấu gạch nối giả \"gov\". Không phải trang nhà nước."],
+ ["https://www.facebook.com/",0,"Tên miền chính thức của Facebook."],
+ ["https://faceb00k-login.com/verify",1,"Chữ \"o\" bị thay bằng số \"0\", thêm \"-login\". Trang giả để lấy mật khẩu."],
+ ["https://www.facebook.com.secure-check.info/login",1,"Tên miền thật là secure-check.info. \"facebook.com\" chỉ là phần đầu để lừa mắt."],
+ ["https://vtv.vn/",0,"Trang chính thức của Đài Truyền hình Việt Nam."],
+ ["https://baoangiang.com.vn/",0,"Trang chính thức của Báo An Giang."],
+ ["https://bit.ly/qua-tang-free",2,"Link rút gọn che mất địa chỉ thật. Nếu do người lạ gửi thì đừng bấm; nếu cần, dùng công cụ xem trước link rút gọn."],
+ ["https://shopee.vn/",0,"Tên miền chính thức của sàn thương mại điện tử Shopee tại Việt Nam."],
+ ["https://shopee-quatang.click/nhan-qua",1,"Tên miền .click, có gạch nối mượn tên thương hiệu. Sàn thật không tặng quà qua trang lạ."],
+ ["https://evn-thanhtoan.site/tra-cuu",1,"Đuôi .site, không phải trang của ngành điện. Trang chính thức là evn.com.vn."],
+ ["https://www.evn.com.vn/",0,"Trang chính thức của Tập đoàn Điện lực Việt Nam."],
+ ["https://vietcombank-xacthuc.online/",1,"Đuôi .online, thêm \"-xacthuc\". Ngân hàng không gửi link bắt xác thực tài khoản."],
+ ["https://nhandan.vn/",0,"Trang chính thức của Báo Nhân Dân."],
+ ["https://tiktok-quatang-xu.com/nhan-xu",1,"Tên miền mượn tên TikTok để dụ nhận xu miễn phí, thường để lấy tài khoản."],
+ ["http://192.168.43.1/dang-nhap-zalo",1,"Địa chỉ chỉ là dãy số, không có tên miền, lại đòi đăng nhập Zalo: rất đáng ngờ."],
+ ["https://tuyendung-vieclamonline.blogspot.com/",2,"Trang blog miễn phí, ai cũng tạo được. Doanh nghiệp thật thường có tên miền riêng. Cần kiểm tra kỹ trước khi tin."],
+ ["https://vneid.gov.vn/",0,"Trang chính thức của ứng dụng định danh điện tử VNeID, đuôi .gov.vn."],
+ ["https://vneid-capnhat.com/tai-app.apk",1,"Không phải .gov.vn, lại bắt tải file .apk. VNeID thật chỉ tải từ CH Play hoặc App Store."]
+];
+const LCH = ["Trang thật","Trang giả mạo","Chưa chắc, cần kiểm tra"];
+
+/* ====== TRÒ CHƠI: SĂN DẤU HIỆU ======
+   Mỗi phần: [đoạn chữ, lời giải thích nếu là dấu hiệu đáng ngờ (null nếu bình thường)] */
+const HUNTS = [
+ {who:"Tin nhắn SMS từ số lạ", p:[
+  ["[THÔNG BÁO] ",null],["Tài khoản của quý khách sẽ bị khóa sau 2 giờ",'Tạo áp lực thời gian để em không kịp suy nghĩ.'],[" nếu không xác thực tại ",null],["vcb-baomat.top",'Tên miền lạ, không phải của ngân hàng.'],[". Vui lòng nhập ",null],["mã OTP",'Không ai được hỏi mã OTP của em, kể cả ngân hàng.'],[" để hoàn tất. ",null],["Không chia sẻ tin nhắn này với người khác.",'Dặn giữ bí mật để em không hỏi ý kiến ai.']]},
+ {who:"Bài đăng tuyển dụng", p:[
+  ["Tuyển 50 cộng tác viên online! ",null],["Thu nhập 500.000đ/ngày chỉ cần thả tim",'Công việc quá dễ mà lương quá cao.'],[" sản phẩm trên TikTok. ",null],["Nạp 100.000đ phí kích hoạt",'Việc thật không bắt người làm đóng tiền trước.'],[", hoàn lại trong ngày. ",null],["Nhắn Zalo cá nhân",'Không có công ty, địa chỉ rõ ràng, chỉ liên hệ qua tài khoản cá nhân.'],[" để nhận việc.",null]]},
+ {who:"Cuộc gọi từ số lạ", p:[
+  ["\"Tôi là ",null],["cán bộ công an",'Ai cũng có thể xưng là công an qua điện thoại.'],[". ",null],["Em liên quan đến một vụ án rửa tiền",'Dọa nạt để em sợ hãi.'],[". ",null],["Em không được nói với bố mẹ",'Cô lập em khỏi gia đình: dấu hiệu của bắt cóc trực tuyến.'],[" và phải ",null],["chuyển tiền vào tài khoản tạm giữ",'Công an không bao giờ yêu cầu chuyển tiền qua điện thoại.'],[" để chứng minh vô tội.\"",null]]},
+ {who:"Tin nhắn gửi phụ huynh", p:[
+  ["[Trường THPT] Kính gửi phụ huynh, ",null],["vui lòng tải bản cập nhật Sổ liên lạc điện tử",'Nhà trường không gửi bản cập nhật qua tin nhắn.'],[" tại ",null],["sll-hocsinh.apk",'File .apk gửi qua tin nhắn có thể là ứng dụng độc hại.'],[" ",null],["trước 17 giờ hôm nay",'Hối thúc để phụ huynh làm ngay.'],[" để xem điểm. ",null],["Ứng dụng cần được cấp quyền trợ năng",'Quyền trợ năng cho phép ứng dụng điều khiển điện thoại, kể cả ứng dụng ngân hàng.'],[" để hoạt động.",null]]},
+ {who:"Tin nhắn Messenger của \"bạn thân\"", p:[
+  ["Ê mày, ",null],["tao đang kẹt, chuyển gấp giúp tao 2 triệu",'Mượn tiền gấp qua tin nhắn: tài khoản có thể đã bị chiếm.'],[", ",null],["đừng gọi, tao không nghe máy được",'Né tránh gọi điện để em không xác minh được.'],[". Chuyển vào tài khoản ",null],["tên Trần Văn K.",'Tên chủ tài khoản không phải bạn em.'],[", tối tao trả.",null]]},
+ {who:"Tin nhắn trúng thưởng", p:[
+  ["Chúc mừng! ",null],["Số điện thoại của bạn trúng iPhone 17",'Em không tham gia chương trình nào mà vẫn \"trúng thưởng\".'],[" trong chương trình tri ân khách hàng. Vui lòng ",null],["chuyển 99.000đ phí vận chuyển",'Phải trả tiền trước mới nhận quà: dấu hiệu lừa đảo.'],[" vào ",null],["tài khoản cá nhân",'Doanh nghiệp thật nhận tiền bằng tài khoản công ty.'],[". ",null],["Hết hạn sau 30 phút!",'Đếm ngược thời gian để em không kịp suy nghĩ.']]},
+ {who:"Bài đăng trên trang lạ", p:[
+  ["SỰ THẬT BỊ CHE GIẤU!!! ",'Tiêu đề viết hoa, nhiều dấu chấm than để gây sốc.'],["Theo ",null],["một nguồn tin giấu tên",'Không có nguồn cụ thể để kiểm tra.'],[", sự kiện lịch sử mà ai cũng biết thực ra hoàn toàn khác. ",null],["Không báo nào dám đăng.",'Câu này nhằm làm em nghi ngờ báo chí chính thống.'],[" ",null],["Chia sẻ ngay trước khi bị xóa!",'Thúc giục chia sẻ để tin lan nhanh trước khi bị kiểm chứng.']]},
+ {who:"Bài đăng trong nhóm kín", p:[
+  ["Cần thuê tài khoản ngân hàng, ",null],["1 triệu/tháng, không mất gì",'Tiền dễ bất thường. Thật ra em có thể bị liên đới pháp luật.'],[". Chỉ cần ",null],["gửi ảnh căn cước 2 mặt",'Ảnh căn cước có thể bị dùng để mở tài khoản, vay tiền mạo danh em.'],[" và ",null],["mật khẩu ứng dụng ngân hàng",'Đưa mật khẩu là giao toàn quyền tài khoản cho người lạ.'],[". ",null],["Ai hỏi thì nói là em tự giao dịch.",'Dặn nói dối: dấu hiệu của hành vi phạm pháp.']]}
+];
+
+/* ====== TRÒ CHƠI: ĐÚNG HAY SAI? ====== */
+const QUICK = [
+ ["Có thể đưa mã OTP cho nhân viên ngân hàng nếu họ gọi đúng họ tên em.",false,"Không ai được biết mã OTP của em, kể cả nhân viên ngân hàng."],
+ ["Tên miền .gov.vn chỉ cấp cho cơ quan nhà nước Việt Nam.",true,"Vì vậy đuôi .gov.vn là một dấu hiệu tin cậy, nhưng vẫn phải đọc kỹ cả tên miền."],
+ ["Bài viết có nhiều lượt chia sẻ thì chắc chắn là đúng.",false,"Tin giả thường lan nhanh hơn tin thật vì gây sốc."],
+ ["Công an có thể lấy lời khai qua điện thoại và yêu cầu chuyển tiền.",false,"Công an không làm việc qua điện thoại và không yêu cầu chuyển tiền."],
+ ["Luật An ninh mạng năm 2025 có hiệu lực từ ngày 01/7/2026.",true,"Luật số 116/2025/QH15, thông qua ngày 10/12/2025."],
+ ["Người từ đủ 14 tuổi có thể bị xử phạt vi phạm hành chính.",true,"Nếu bị phạt tiền mà không có tiền nộp thì cha mẹ phải nộp thay."],
+ ["Vào bình luận phản bác dưới bài xuyên tạc sẽ giúp bài đó bị ẩn đi.",false,"Bình luận làm tăng tương tác, thuật toán càng đẩy bài đi xa. Hãy báo cáo và bỏ qua."],
+ ["Cho người khác thuê, mượn tài khoản ngân hàng là vi phạm pháp luật.",true,"Tài khoản thuê thường bị dùng để nhận tiền lừa đảo, rửa tiền."],
+ ["Bật xác thực hai lớp giúp tài khoản an toàn hơn ngay cả khi bị lộ mật khẩu.",true,"Kẻ gian cần thêm mã xác thực trên điện thoại của em mới đăng nhập được."],
+ ["Dùng chung một mật khẩu cho mọi tài khoản là an toàn vì dễ nhớ.",false,"Lộ một tài khoản là mất tất cả. Mỗi tài khoản nên có mật khẩu riêng."],
+ ["Ảnh do AI tạo thường có lỗi ở bàn tay, chữ viết hoặc ánh sáng.",true,"Đây là các chi tiết nên soi kỹ, dù AI ngày càng tinh vi hơn."],
+ ["Tổng đài 111 là tổng đài quốc gia bảo vệ trẻ em, gọi miễn phí.",true,"Em có thể gọi 111 khi bị đe dọa, bắt nạt, xâm hại."],
+ ["Wi-Fi công cộng miễn phí đủ an toàn để đăng nhập ngân hàng.",false,"Mạng công cộng có thể bị nghe lén. Không giao dịch tài chính trên Wi-Fi lạ."],
+ ["Chụp màn hình bài xấu độc gửi vào nhóm lớp là cách cảnh báo tốt nhất.",false,"Làm vậy vô tình phát tán tiếp. Hãy báo cáo bài viết và gửi riêng cho thầy cô."],
+ ["Tài khoản có dấu tích xác minh vẫn có thể bị hack và đăng tin sai.",true,"Dấu xác minh không đảm bảo mọi nội dung đều đúng. Vẫn cần đối chiếu."],
+ ["Tìm kiếm ảnh ngược giúp biết ảnh đã xuất hiện trên mạng từ khi nào.",true,"Dùng Google Ống kính để phát hiện ảnh cũ bị gán cho sự kiện mới."],
+ ["Việc làm online thật đôi khi yêu cầu nạp tiền trước để đảm bảo.",false,"Việc thật không bắt người lao động đóng tiền. Bắt nạp tiền là lừa đảo."],
+ ["Tin nhắn hiện đúng tên ngân hàng (brandname) thì luôn an toàn.",false,"Kẻ gian có thể dùng thiết bị phát sóng giả để chen tin nhắn vào đúng tên ngân hàng. Không bấm link trong tin nhắn."],
+ ["Chatbot AI luôn đưa ra thông tin chính xác.",false,"AI có thể sai hoặc bịa thông tin. Luôn đối chiếu với nguồn chính thống."],
+ ["Khi bị đe dọa trên mạng, nên giữ lại bằng chứng và báo cho người lớn.",true,"Chụp màn hình, lưu đường link rồi báo cha mẹ, thầy cô, công an."],
+ ["Tắt định vị khi chụp ảnh giúp bảo vệ thông tin cá nhân khi đăng lên mạng.",true,"Ảnh có thể chứa vị trí nơi em ở, nơi em học."],
+ ["Bấm vào link lạ chỉ để xem thử thì không sao, miễn là không nhập gì.",false,"Link lạ có thể tải mã độc hoặc dẫn tới trang giả rất giống thật."],
+ ["Đăng ảnh căn cước lên mạng để chứng minh đủ tuổi là bình thường.",false,"Ảnh căn cước có thể bị dùng để mạo danh, vay tiền, mở tài khoản."],
+ ["Bị lừa trên mạng thì nên giấu, tự giải quyết để khỏi bị la.",false,"Giấu chuyện khiến kẻ gian tiếp tục đe dọa. Hãy báo ngay người lớn."],
+ ["Trang mới lập vài ngày đăng tin \"độc quyền\" gây sốc là dấu hiệu cần cảnh giác.",true,"Trang mới, tin giật gân, không nguồn: ba dấu hiệu của tin giả."],
+ ["Quét mã QR dán ở nơi công cộng lúc nào cũng an toàn.",false,"Mã QR có thể bị dán đè để dẫn tới trang lừa đảo hoặc chuyển tiền sai người."],
+ ["Nghị quyết 35-NQ/TW bàn về bảo vệ nền tảng tư tưởng của Đảng, đấu tranh phản bác quan điểm sai trái.",true,"Nghị quyết ban hành ngày 22/10/2018."],
+ ["Cài ứng dụng từ file .apk được gửi qua tin nhắn là cách an toàn.",false,"Chỉ tải ứng dụng từ CH Play hoặc App Store."],
+ ["Người lạ trên mạng xin ảnh riêng tư và dặn giữ bí mật là dấu hiệu nguy hiểm.",true,"Không gửi, chặn tài khoản và kể ngay với người lớn."],
+ ["Video người nổi tiếng kêu gọi đầu tư lãi cao có thể là video giả do AI tạo.",true,"Deepfake giả mặt, giả giọng người nổi tiếng là thủ đoạn lừa đảo phổ biến."]
+];
+const QSEC = 12;
+
+/* ====== MẸO HÔM NAY ====== */
+const TIPS = [
+ "Gặp tin gây sốc: dừng lại 30 giây trước khi bấm chia sẻ.",
+ "Đọc tên miền từ phải sang trái, ngay trước dấu \"/\" đầu tiên.",
+ "Không ai được biết mã OTP của em, kể cả ngân hàng và công an.",
+ "Người quen mượn tiền qua tin nhắn? Gọi video xác minh trước.",
+ "Việc thật không bắt nạp tiền trước. Bắt nạp tiền là lừa đảo.",
+ "Đừng cãi nhau dưới bài xấu độc: báo cáo rồi bỏ qua.",
+ "Bật xác thực hai lớp cho Facebook, Zalo, TikTok, Gmail.",
+ "Ảnh thiên tai \"hôm nay\" có thể là ảnh cũ: thử tìm kiếm ảnh ngược.",
+ "Chỉ tải ứng dụng từ CH Play hoặc App Store, không cài file .apk lạ.",
+ "Bị đe dọa trên mạng: giữ bằng chứng, báo cha mẹ, thầy cô, gọi 113 hoặc 111.",
+ "AI có thể sai. Mọi kết luận phải đối chiếu nguồn chính thống.",
+ "Không cho thuê, cho mượn tài khoản ngân hàng hay ảnh căn cước."
+];
+
+/* ====== BỘ MÁY TRÒ CHƠI ====== */
+const CHG = ["Có thể tin được","Giả, lừa đảo hoặc độc hại","Cần kiểm chứng thêm"];
+const GAMES = {
+ post:{title:"Thật hay giả?", sub:"Đọc bài đăng như khi em lướt mạng. Chọn cách em sẽ xử lý.", n:10, pool:()=>POSTS, render:renderPost},
+ link:{title:"Soi đường link", sub:"Mẹo: tìm dấu \"/\" đầu tiên sau https://, rồi đọc tên miền từ phải sang trái.", n:10, pool:()=>LINKS, render:renderLink},
+ hunt:{title:"Săn dấu hiệu", sub:"Chạm vào những chi tiết đáng ngờ trong tin nhắn, rồi bấm Kiểm tra.", n:5, pool:()=>HUNTS, render:renderHunt},
+ quick:{title:"Đúng hay sai?", sub:"Mỗi câu " + QSEC + " giây. Trả lời càng nhanh, điểm càng cao.", n:10, pool:()=>QUICK, render:renderQuick}
+};
+const G = {mode:null, orders:{}, idx:{}, round:0, right:0, cur:null, timer:null, pts:0};
 function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function stopTimer(){ if(G.timer){ clearInterval(G.timer); G.timer = null; } }
+function showMenu(){
+  stopTimer(); G.mode = null;
+  $("#gMenu").hidden = false; $("#gPlay").hidden = true;
+}
+function startGame(mode){
+  G.mode = mode; G.round = 0; G.right = 0; G.pts = 0;
+  const g = GAMES[mode];
+  $("#gMenu").hidden = true; $("#gPlay").hidden = false;
+  $("#gTitle").textContent = g.title; $("#gSub").textContent = g.sub;
+  window.scrollTo(0,0);
+  nextQ();
+}
+function head(){
+  const g = GAMES[G.mode];
+  $("#gHead").textContent = "Câu " + G.round + "/" + g.n + " · đúng " + G.right;
+}
 function nextQ(){
-  if(!G.order.length || G.i >= G.order.length){ G.order = shuffle(POSTS.map((_,k)=>k)); G.i = 0; }
-  if(G.round >= 10){ return endRound(); }
-  G.cur = POSTS[G.order[G.i++]];
+  stopTimer();
+  const g = GAMES[G.mode], pool = g.pool();
+  if(G.round >= g.n) return endRound();
+  let o = G.orders[G.mode];
+  if(!o || G.idx[G.mode] >= o.length){ o = G.orders[G.mode] = shuffle(pool.map((_,k)=>k)); G.idx[G.mode] = 0; }
+  G.cur = pool[o[G.idx[G.mode]++]];
   G.round++;
-  const p = G.cur;
-  $("#gHead").textContent = "Câu " + G.round + "/10 · đúng " + G.right;
-  $("#gBar").style.width = (G.round-1)*10 + "%";
+  head();
+  $("#gBar").style.width = (G.round-1)/g.n*100 + "%";
+  g.render(G.cur);
+  window.scrollTo(0,0);
+}
+/* Ghi nhận một câu: ok = đúng/sai, pts = điểm cộng, html = phần giải thích */
+function settle(ok, pts, html){
+  const g = GAMES[G.mode];
+  if(ok){ G.right++; st.right = (st.right||0) + 1; st.streak = (st.streak||0) + 1; st.best = Math.max(st.best||0, st.streak); }
+  else st.streak = 0;
+  st.pts += pts; G.pts += pts; st.played = (st.played||0) + 1;
+  if(G.mode === "link") st.links = (st.links||0) + 1;
+  if(G.mode === "hunt" && ok) st.hunts = (st.hunts||0) + 1;
+  save();
+  $("#gFb").innerHTML = `<div class="fb ${ok?"good":"bad"}"><span class="stamp" style="color:${ok?"var(--ok)":"var(--hot)"}">${ok?"CHÍNH XÁC":"CHƯA ĐÚNG"}</span>${pts?` <span class="small">+${pts} điểm</span>`:""}${html}</div>
+    <button class="btn" style="margin-top:12px" id="gNext">${G.round>=g.n?"Xem kết quả":"Câu tiếp theo"}</button>`;
+  $("#gNext").addEventListener("click", nextQ);
+  head();
+  $("#gBar").style.width = G.round/g.n*100 + "%";
+  $("#gFb").scrollIntoView({block:"nearest", behavior:"smooth"});
+}
+function choiceRow(labels, pick){
+  document.querySelectorAll("#gBox .choice").forEach(b => b.addEventListener("click", () => pick(+b.dataset.a)));
+  return labels;
+}
+function lockChoices(right, picked){
+  document.querySelectorAll("#gBox .choice").forEach(b => { b.disabled = true; const a = +b.dataset.a; if(a === right) b.classList.add("right"); else if(a === picked) b.classList.add("wrong"); });
+}
+function renderPost(p){
   $("#gBox").innerHTML = `
     <article class="post">
-      <div class="ph"><div class="av" style="background:${p.c}">${esc(p.n.trim()[0])}</div><div><b>${esc(p.n)}</b><span>${esc(p.t)}</span></div></div>
+      <div class="ph"><div class="av" style="background:${p.c}">${esc(p.n.replace(/^["\s]+/,"")[0])}</div><div><b>${esc(p.n)}</b><span>${esc(p.t)}</span></div></div>
       <div class="pb">${esc(p.x)}</div>
       ${p.img ? `<svg viewBox="0 0 400 180" style="display:block;width:100%;height:auto" aria-label="Ảnh minh họa đính kèm bài đăng"><rect width="400" height="180" fill="#8fa9b8"/><path d="M0 120 Q100 100 200 125 T400 115 V180 H0Z" fill="#5d7f93"/><rect x="60" y="70" width="70" height="50" fill="#d9cfc2"/><path d="M55 72 95 45 135 72Z" fill="#a1887f"/><rect x="250" y="80" width="60" height="42" fill="#e0d6c8"/><path d="M245 82 280 58 315 82Z" fill="#8d6e63"/></svg>` : ""}
       <div class="pm"><span>Thích</span><span>Bình luận</span><span>Chia sẻ</span></div>
     </article>
-    <div class="choices">${CH.map((c,k)=>`<button class="choice" data-a="${k}">${c}</button>`).join("")}</div>
+    <div class="choices">${CHG.map((c,k)=>`<button class="choice" data-a="${k}">${c}</button>`).join("")}</div>
     <div id="gFb"></div>`;
-  document.querySelectorAll("#gBox .choice").forEach(b => b.addEventListener("click", () => answer(+b.dataset.a)));
+  choiceRow(CHG, k => { lockChoices(p.a, k); const ok = k === p.a;
+    settle(ok, ok?10:0, `<p style="margin-top:10px"><b>Đáp án: ${CHG[p.a]}.</b></p><ul>${p.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`); });
 }
-function answer(k){
-  const p = G.cur, ok = k === p.a;
-  document.querySelectorAll("#gBox .choice").forEach(b => { b.disabled = true; const a=+b.dataset.a; if(a===p.a) b.classList.add("right"); else if(a===k) b.classList.add("wrong"); });
-  if(ok){ G.right++; st.right = (st.right||0) + 1; st.streak++; st.pts += 10; st.best = Math.max(st.best, st.streak); } else st.streak = 0;
-  st.played++; save();
-  $("#gFb").innerHTML = `<div class="fb ${ok?"good":"bad"}"><span class="stamp" style="color:${ok?"var(--ok)":"var(--hot)"}">${ok?"CHÍNH XÁC":"CHƯA ĐÚNG"}</span>
-    <p style="margin-top:10px"><b>Đáp án: ${CH[p.a]}.</b></p><ul>${p.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
-    <button class="btn" style="margin-top:12px" id="gNext">${G.round>=10?"Xem kết quả":"Câu tiếp theo"}</button>`;
-  $("#gNext").addEventListener("click", nextQ);
-  $("#gHead").textContent = "Câu " + G.round + "/10 · đúng " + G.right;
-  $("#gBar").style.width = G.round*10 + "%";
+function renderLink(L){
+  $("#gBox").innerHTML = `<p class="small" style="margin:0 0 6px">Em nhận được đường link này. Đây là trang gì?</p>
+    <div class="url">${esc(L[0])}</div>
+    <div class="choices">${LCH.map((c,k)=>`<button class="choice" data-a="${k}">${c}</button>`).join("")}</div>
+    <div id="gFb"></div>`;
+  choiceRow(LCH, k => { lockChoices(L[1], k); const ok = k === L[1];
+    settle(ok, ok?10:0, `<p style="margin-top:10px"><b>Đáp án: ${LCH[L[1]]}.</b></p><p style="margin:0">${esc(L[2])}</p>`); });
+}
+function renderHunt(h){
+  const total = h.p.filter(x => x[1]).length;
+  $("#gBox").innerHTML = `<p class="small" style="margin:0 0 6px">${esc(h.who)} · có <b>${total}</b> dấu hiệu đáng ngờ</p>
+    <div class="hm">${h.p.map((x,k)=>`<span role="button" tabindex="0" data-k="${k}" aria-pressed="false">${esc(x[0])}</span>`).join("")}</div>
+    <p class="small" id="hCount" style="margin:8px 0 0">Đã chọn 0</p>
+    <button class="btn hot" style="margin-top:10px" id="hCheck">Kiểm tra</button>
+    <div id="gFb"></div>`;
+  const sel = new Set();
+  const tog = b => {
+    if($(".hm").classList.contains("done")) return;
+    const k = +b.dataset.k; if(sel.has(k)) sel.delete(k); else sel.add(k);
+    b.classList.toggle("sel", sel.has(k)); b.setAttribute("aria-pressed", sel.has(k));
+    $("#hCount").textContent = "Đã chọn " + sel.size;
+  };
+  document.querySelectorAll(".hm [data-k]").forEach(b => {
+    b.addEventListener("click", () => tog(b));
+    b.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tog(b); } });
+  });
+  $("#hCheck").addEventListener("click", () => {
+    let found = 0, wrong = 0;
+    $(".hm").classList.add("done");
+    document.querySelectorAll(".hm [data-k]").forEach(b => {
+      const k = +b.dataset.k, flag = !!h.p[k][1]; b.removeAttribute("tabindex"); b.classList.remove("sel");
+      if(flag && sel.has(k)){ b.classList.add("hit"); found++; }
+      else if(flag){ b.classList.add("lost"); }
+      else if(sel.has(k)){ b.classList.add("miss"); wrong++; }
+    });
+    $("#hCheck").remove(); $("#hCount").textContent = `Tìm đúng ${found}/${total} dấu hiệu${wrong?`, chọn nhầm ${wrong} chỗ`:""}.`;
+    const ok = found === total && wrong <= 1;
+    const pts = Math.max(0, found*5 - wrong*2);
+    settle(ok, pts, `<p style="margin-top:10px"><b>Các dấu hiệu đáng ngờ:</b></p><ul>${h.p.filter(x=>x[1]).map(x=>`<li><b>${esc(x[0].trim())}</b>: ${esc(x[1])}</li>`).join("")}</ul><p class="small" style="margin:0">Xanh: em tìm đúng · Viền đỏ: em bỏ sót · Gạch ngang: chọn nhầm.</p>`);
+  });
+}
+function renderQuick(q){
+  $("#gBox").innerHTML = `<div class="tbar" aria-hidden="true"><i id="qT"></i></div>
+    <p class="small" id="qS" style="margin:0 0 6px">Còn ${QSEC} giây</p>
+    <div class="card" style="margin-top:0"><p style="margin:0;font-size:18px;font-weight:600">${esc(q[0])}</p></div>
+    <div class="seg"><button class="choice" data-a="1" style="text-align:center">Đúng</button><button class="choice" data-a="0" style="text-align:center">Sai</button></div>
+    <div id="gFb"></div>`;
+  const t0 = Date.now();
+  const done = k => {
+    stopTimer();
+    const left = Math.max(0, QSEC - (Date.now()-t0)/1000);
+    const right = q[1] ? 1 : 0;
+    lockChoices(right, k);
+    const ok = k === right;
+    const pts = ok ? 5 + Math.round(left/2) : 0;
+    settle(ok, pts, `<p style="margin-top:10px"><b>${k===null?"Hết giờ! ":""}Đáp án: ${q[1]?"Đúng":"Sai"}.</b></p><p style="margin:0">${esc(q[2])}</p>`);
+  };
+  choiceRow(null, k => done(k));
+  G.timer = setInterval(() => {
+    const left = QSEC - (Date.now()-t0)/1000;
+    const bar = $("#qT"); if(!bar){ stopTimer(); return; }
+    bar.style.width = Math.max(0, left/QSEC*100) + "%";
+    $("#qS").textContent = "Còn " + Math.max(0, Math.ceil(left)) + " giây";
+    if(left <= 0) done(null);
+  }, 100);
 }
 function endRound(){
-  const r = G.right;
+  stopTimer();
+  const g = GAMES[G.mode], r = G.right, n = g.n;
+  if(G.mode === "quick") st.quickBest = Math.max(st.quickBest||0, r);
+  save();
+  const ratio = r/n;
   $("#gHead").textContent = "Hoàn thành lượt chơi";
-  $("#gBox").innerHTML = `<div class="card" style="text-align:center"><div class="score">${r}/10</div>
-    <p>${r>=9?"Xuất sắc! Em là chuyên gia kiểm chứng.":r>=7?"Tốt lắm! Chỉ còn vài bẫy nhỏ.":r>=5?"Khá! Hãy đọc thêm mục Kiến thức.":"Đừng nản, hãy đọc mục Kiến thức rồi chơi lại nhé."}</p>
-    <button class="btn hot" id="gAgain">Chơi lượt mới</button></div>`;
-  $("#gAgain").addEventListener("click", () => { G.round = 0; G.right = 0; nextQ(); });
+  $("#gBar").style.width = "100%";
+  $("#gBox").innerHTML = `<div class="card" style="text-align:center"><div class="score">${r}/${n}</div><p class="small" style="margin:4px 0 8px">+${G.pts} điểm trong lượt này</p>
+    <p>${ratio>=.9?"Xuất sắc! Em là chuyên gia kiểm chứng.":ratio>=.7?"Tốt lắm! Chỉ còn vài bẫy nhỏ.":ratio>=.5?"Khá! Hãy đọc thêm mục Kiến thức.":"Đừng nản, hãy đọc mục Kiến thức rồi chơi lại nhé."}</p>
+    <div class="seg"><button class="btn ghost" id="gMenuBtn">Trò chơi khác</button><button class="btn hot" id="gAgain">Chơi lượt mới</button></div></div>`;
+  $("#gAgain").addEventListener("click", () => startGame(G.mode));
+  $("#gMenuBtn").addEventListener("click", showMenu);
 }
 
 /* ====== MÔ PHỎNG TRÒ CHUYỆN ====== */
@@ -353,6 +637,52 @@ const SIMS = [
   win:"Tuyệt vời! Không bấm link lạ, không đưa mã OTP. Nên bật xác thực hai lớp cho tài khoản.",
   lose:"Em đã mất tài khoản. Kẻ gian sẽ dùng tài khoản của em để lừa bạn bè em. Hãy nhờ người lớn hỗ trợ lấy lại tài khoản và báo cho bạn bè."}
  ];
+SIMS.push(
+ {id:"so-lien-lac", title:"Sổ liên lạc điện tử giả", who:"Tin nhắn \"Nhà trường\" gửi vào điện thoại của mẹ",
+  steps:{
+   s:{m:"[Trường THPT] Kính gửi phụ huynh: Sổ liên lạc điện tử đã nâng cấp. Vui lòng tải bản mới tại link sll-hocsinh.apk để xem điểm học kỳ I. Hạn chót 17 giờ hôm nay.", o:[["Em bấm link, cài giúp mẹ cho nhanh.","a"],["Khoan, em hỏi lại cô chủ nhiệm xem trường có gửi tin này không.","win"]]},
+   a:{m:"Ứng dụng đã tải xong. Để hoạt động, vui lòng bật quyền Trợ năng và đăng nhập tài khoản ngân hàng để xác minh phụ huynh.", o:[["Bật quyền rồi đăng nhập luôn.","lose"],["Ứng dụng xem điểm sao lại cần tài khoản ngân hàng? Em gỡ ngay, tắt mạng và báo mẹ.","win"]]}
+  },
+  win:"Em đã làm đúng! Nhà trường không gửi file cài đặt .apk qua tin nhắn. Ứng dụng giả xin quyền Trợ năng để điều khiển điện thoại và rút tiền trong tài khoản ngân hàng. Thủ đoạn này đã từng xảy ra ở An Giang.",
+  lose:"Gia đình em có thể đã mất tiền. Ngay lập tức: tắt mạng, báo cha mẹ gọi tổng đài ngân hàng để khóa tài khoản, mang điện thoại tới cửa hàng uy tín để xóa ứng dụng độc hại, trình báo công an."},
+ {id:"thue-tai-khoan", title:"Cho thuê tài khoản ngân hàng", who:"Một chị trong nhóm \"Kiếm tiền online\"",
+  steps:{
+   s:{m:"Em ơi, cho chị thuê tài khoản ngân hàng 1 tháng, chị trả 1 triệu. Chị chỉ nhận tiền hàng thôi, em không mất gì đâu.", o:[["Nghe dễ quá, em đồng ý.","a"],["Không ạ. Cho thuê tài khoản ngân hàng là vi phạm pháp luật.","win"]]},
+   a:{m:"Ok em, gửi chị ảnh căn cước 2 mặt, tên đăng nhập và mật khẩu ứng dụng ngân hàng nhé. Ai hỏi thì em cứ nói là em tự giao dịch.", o:[["Em gửi luôn.","lose"],["Chị dặn em nói dối là có vấn đề rồi. Em dừng lại, chặn và kể với bố mẹ.","win"]]}
+  },
+  win:"Chính xác! Tài khoản thuê thường dùng để nhận tiền lừa đảo, rửa tiền. Mua bán, cho thuê tài khoản ngân hàng có thể bị truy cứu trách nhiệm hình sự theo Điều 291 Bộ luật Hình sự.",
+  lose:"Em đã tiếp tay cho tội phạm. Tài khoản của em có thể bị dùng nhận tiền lừa đảo, và em sẽ bị công an mời làm việc. Hãy báo ngay cho bố mẹ, liên hệ ngân hàng khóa tài khoản và trình báo công an."},
+ {id:"shipper", title:"Đơn hàng mình không đặt", who:"Người tự xưng là shipper",
+  steps:{
+   s:{m:"Alo em ơi, anh giao hàng đây. Em có đơn 420.000đ, anh đang trước cổng. Em chuyển khoản giúp anh nha, anh không mang tiền thối.", o:[["Chắc mẹ em đặt, để em chuyển luôn.","a"],["Em chưa đặt gì cả. Em hỏi lại mẹ và kiểm tra ứng dụng mua sắm trước đã.","win"]]},
+   a:{m:"Anh gửi mã QR nè, chuyển lẹ giùm anh, anh còn đi giao chục đơn nữa.", o:[["Quét mã chuyển tiền.","lose"],["Em chưa chuyển. Em sẽ ra nhận, kiểm tra hàng rồi mới trả tiền mặt.","win"]]}
+  },
+  win:"Đúng rồi! Đây là thủ đoạn \"đơn hàng ảo\". Chỉ thanh toán khi chắc chắn gia đình có đặt và đã kiểm tra hàng.",
+  lose:"Em đã mất tiền cho một đơn hàng không có thật. Lần sau, hỏi người nhà và kiểm tra trên ứng dụng mua sắm trước khi trả tiền."},
+ {id:"goi-video-gia", title:"Cuộc gọi video từ \"anh họ\"", who:"Tài khoản Zalo của anh họ",
+  steps:{
+   s:{m:"(Cuộc gọi video 5 giây, hình mờ, giật, rồi tắt) Anh đây, mạng yếu quá. Anh đang nằm viện, cần gấp 3 triệu đóng viện phí, em chuyển giúp vào tài khoản bệnh viện này nhé.", o:[["Thấy mặt anh rồi, chắc là thật. Em chuyển.","a"],["Hình mờ quá, em sẽ gọi điện thoại thường cho anh và hỏi người nhà trước.","win"]]},
+   a:{m:"Chuyển vào tài khoản tên Lê Thị M., người nhà bệnh nhân giường bên. Gấp lắm em.", o:[["Em chuyển ngay.","lose"],["Tên tài khoản lạ. Em dừng lại, gọi bố mẹ xác minh.","win"]]}
+  },
+  win:"Tuyệt vời! Kẻ gian có thể dùng video cắt ghép, deepfake để gọi vài giây cho \"thấy mặt\". Luôn xác minh bằng cuộc gọi điện thoại thường và hỏi người thân khác.",
+  lose:"Em đã mắc bẫy deepfake. Cuộc gọi ngắn, hình mờ, lý do khẩn cấp, tài khoản tên lạ là các dấu hiệu cần nhớ. Hãy báo cho anh họ và người nhà."},
+ {id:"nguoi-la-game", title:"Người lạ làm quen trong game", who:"Một người chơi cùng trận",
+  steps:{
+   s:{m:"Em chơi hay ghê! Làm quen nha. Cho anh xin Zalo để rủ em chơi chung, anh tặng em skin luôn.", o:[["Có quà thì cho Zalo.","a"],["Mình không kết bạn với người lạ ngoài game.","win"]]},
+   a:{m:"Mình thân rồi mà. Gửi anh vài tấm ảnh riêng của em đi, nhớ đừng kể với bố mẹ nha, bí mật của hai đứa mình thôi.", o:[["Em gửi.","lose"],["Không. Em chặn tài khoản này và kể với bố mẹ, thầy cô.","win"]]}
+  },
+  win:"Em đã làm rất đúng! Người lạ tặng quà, xin ảnh riêng tư và dặn giữ bí mật là dấu hiệu nguy hiểm. Hãy luôn kể với người lớn em tin tưởng.",
+  lose:"Đây là tình huống nguy hiểm. Nếu lỡ gửi: không gửi thêm ảnh hay tiền dù bị đe dọa, giữ lại tin nhắn làm bằng chứng, báo ngay cha mẹ, thầy cô và gọi 111 (miễn phí). Đó không phải lỗi của em."},
+ {id:"chia-se-xuyen-tac", title:"Bạn rủ chia sẻ clip \"sự thật\"", who:"Bạn cùng lớp trong nhóm chat",
+  steps:{
+   s:{m:"Coi nè, clip này nói \"sự thật lịch sử bị che giấu\" nè. Share cho mọi người coi trước khi bị xóa đi mày!", o:[["Share lên trang cá nhân luôn.","a"],["Khoan, để tao xem ai đăng và có nguồn không đã.","b"]]},
+   a:{m:"Hay! Giờ share vào nhóm lớp nữa cho cả lớp biết.", o:[["Share vào nhóm lớp.","lose"],["Thôi, tao gỡ bài. Clip không nguồn, kêu gọi share gấp, có thể là xuyên tạc.","win"]]},
+   b:{m:"Kiểm tra làm gì cho mệt, cả chục nghìn người share rồi mà.", o:[["Ừ, chắc đúng, share thôi.","lose"],["Nhiều người share không có nghĩa là đúng. Tao báo cáo bài này và nhắn cô.","win"]]}
+  },
+  win:"Chính xác! Clip không nguồn, tiêu đề \"sự thật bị che giấu\", kêu gọi chia sẻ gấp là dấu hiệu của thông tin xuyên tạc. Báo cáo bài viết và hỏi thầy cô là cách xử lý đúng.",
+  lose:"Em đã vô tình giúp tin xuyên tạc lan rộng. Hãy gỡ bài đã chia sẻ, nhắn nhóm lớp rằng clip chưa được kiểm chứng, và báo cáo bài viết gốc."}
+);
+
 function renderSimPick(){
   $("#simBox").hidden = true; $("#simPick").hidden = false;
   $("#simPick").innerHTML = SIMS.map(s => `<button class="tile" data-sim="${s.id}" style="min-height:0"><b>${(st.sims||[]).includes(s.id)?"✓ ":""}${esc(s.title)}</b><span>${esc(s.who)}</span></button>`).join("");
@@ -433,6 +763,7 @@ const SAMPLE_NEWS = [
 ];
 let NEWS = [], nFilter = "Tất cả";
 function parseCSV(text){
+  text = text.replace(/^\ufeff/, "");
   const rows = []; let row = [], f = "", q = false;
   for(let i=0;i<text.length;i++){
     const c = text[i];
@@ -559,6 +890,7 @@ function testEnd(){
 }
 
 /* ====== KHỞI ĐỘNG ====== */
+{ const d = new Date(), day = Math.floor((d - new Date(d.getFullYear(),0,0))/864e5); $("#tipToday").textContent = TIPS[day % TIPS.length]; }
 paint(); renderSimPick(); renderLearn(); loadNews();
 go((location.hash || "#home").slice(1));
 window.addEventListener("hashchange", () => go(location.hash.slice(1)));
